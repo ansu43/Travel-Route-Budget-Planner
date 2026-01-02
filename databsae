@@ -1,0 +1,39 @@
+CREATE DATABASE travelroute_budgetplanner;
+USE travelroute_budgetplanner;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+
+
+
+
+CREATE TABLE trips (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    start_location VARCHAR(255),
+    end_location VARCHAR(255),
+    distance FLOAT,
+    num_stops INT,
+    per_person_cost FLOAT,
+    start_date DATE,
+    end_date DATE,
+    num_days INT,
+    travelers INT,
+    cost_per_km FLOAT,
+    budget VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+      FOREIGN KEY (hotel_id) REFERENCES hotels(id),
+);
+CREATE TABLE hotels (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    location VARCHAR(255) NOT NULL,
+    price_per_night FLOAT NOT NULL,
+    rating FLOAT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
